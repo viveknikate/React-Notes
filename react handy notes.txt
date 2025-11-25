@@ -1,0 +1,49 @@
+- React is build & maintained by facebook
+- it is a Library not framework
+- used for Building Rich User Interfaces.
+- also called a Single Page Application (SPA)
+
+- to create app use this commands
+- npm = node package manager
+- npx = node package execute
+
+     - npx create-react-app <name or .>
+
+     - npm install create-react-app -g
+     - create-react-app <name>
+
+- To run the application:
+     - npm start
+
+- React is declarative.
+
+- package.json
+     versioning: 18.0.7
+          - here the first num 18 represents the major version
+          - second num 0 represents the minor version
+          - third num 7 represents the patch version
+
+     ^ (caret) sign:
+          "react" : "^18.6.3";
+          when we do 'npm i' it will install react version between 18.6.3 to 19.0.0
+          So, ^18.6.3 would include versions like 18.6.4, 18.7.0, but not 19.0.0 or higher.
+          - upgrades the minor & patch versions
+
+     ~ (tilde) sign:
+          "react" : "^18.6.3";
+          when we do 'npm i' it will install react version between 18.6.3 to 18.7.0
+          So, ~18.6.3 would include versions like 18.6.4, 18.6.5, but not 18.7.0 or higher.
+          - upgrades the patch versions
+          
+     * (asterisk) sign:
+               Usage: "react": "*"
+                    Meaning: This means you are willing to accept any version of react. When you run npm install, it will install the latest version available at that time.
+
+-package-lock.json:
+     represents all packages versions installed in Node_module
+
+
+
+
+
+

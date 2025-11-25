@@ -1,0 +1,745 @@
+1. React is a JS library to build dynamic & interactive UI.
+2. developed by facebook in 2011.
+3. React is used to build single page applications.    (SPA)
+
+DOM:
+1. DOM stands for Document Object Model.
+2. DOM is a tree structure of objects in HTML document.
+
+-Js helps us modify DOM based on User actions or event
+-in big application working with DOM  becomes complicated
+-so react makes it simpler
+- react create a web page with small and reusable components, so it saves a lot of time.
+-Js is imperative, means we have to define each every action to achieve our desired goal (something like styling or something else)
+
+-react is declarative , means you just need to define th target UI state & react figures out how to achieve it.
+------------------------------------------------------------------------------------------------------------------------
+-creating app using vite, vite is next Generation f    rontend tooling (modern frontend developement)
+- to create new project use
+     npm create vite@latest        // to use latest version of vite
+
+-if you create react app using 'npx create-react-app <name>'  command then to run use 'npm start'
+-if you create app using vite then to run use 'npm run dev' command
+first go to inside that folder & run 'npm i' command.
+------------------------------------------------------------------------------------------------------------------------
+folder structure:
+     -Node_module:  it is a base folder where all dependencies lies, never try to change or edit any file in this folder.
+     public: contains the static files that dont change
+     src: contains our actual source code
+          -components:   contains reusable parts of UI like buttons/ headers
+          -assets: contains images, fonts & other static files
+          -styles: contains CSS/ style files.
+     
+     package.json: contains the information of project, like name version, dependencies & other react package
+
+File extension:
+     Js- stands for JavaScript
+     jsx - stands for JavaScript XML, combine HTML & JavaScript.
+--------------------------------------------------------------------------------------------------------------------------
+class component
+     stateful
+     lifecycle
+     verbose
+
+functional component:
+     initially stateless, but we can make them stateful
+----------------------------------------------------------------------------------------------------------------------------
+import/ export:
+     import <name> from <location>
+
+     1) default export
+     2) named export
+     3) mixed export
+
+1) default
+function app (){
+     //...
+}
+
+export default app
+
+or 
+export default function app(){
+     //...
+}
+
+2) named export
+     export function app(){
+          //...
+     }
+
+     export function app2(){
+          //...
+     }
+
+     import {app, app2} from <location>
+
+3) mixed export
+     export {app as default, name as name2}
+-----------------------------------------------------------------------------------------------------------------------------
+# component names must be capitalized, lower case for default HTML
+#jsx allows you to write HTML into js file, internally it convert that HTML code into jsx using babel
+
+Advantages of component:
+     1) modularity
+     2) Efficiency - increases Efficiency coz, we are using same component
+     3) maintainability - changes made to a reused component reflect every where, its used.
+     syntax:
+          function one(){
+               return <h1>Hello</h1>
+          }
+          export default one;
+
+          or 
+          export default function one(){
+               return <h1>Hello</h1>
+          }
+
+          or 
+          const one = () => {
+               return <h1>Hello</h1>
+          }
+          export default one
+
+          -while using it
+          <div>
+               <one></one>              // either opening closing 
+               <one />                  // or self closing
+          </div>
+-----------------------------------------------------------------------------------------------------------------------------
+Bootstrap: Bootstrap is a free and open-source CSS framework directed at responsive, mobile-first front-end web development. It contains HTML, CSS and JavaScript-based design templates for typography, forms, buttons, navigation, and other interface components
+
+to install:
+     npm i bootstrap@5.3.3
+
+to import:
+     import 'bootstrap/dist/css/bootstrap.min.css'
+- the css files which we include later, its priority will be higher than first one.
+#Bharat Clock project: 
+     useState()          -to set the initial value for any variable
+     useEffect()         -refresh the page once it changes the particular variable
+-----------------------------------------------------------------------------------------------------------------------------
+#Fragments:
+     -in react in each component you can return only (jsx) one tag, if try to return more than one tag it throws error.
+     Fragments allows grouping of multiple element without extra DOM nodes.
+     you can use these to wrap
+     <> </>
+     <React.Fragment> </React.Fragment>
+-----------------------------------------------------------------------------------------------------------------------------
+#map:
+     foods.map((item) => <li key={item}> {item} </li>)
+-----------------------------------------------------------------------------------------------------------------------------
+#Conditional rendering:
+     <>
+      <h1>Foods</h1>
+      {
+        foods.length === 0 ? <p>No food found</p>
+          :
+          <ul>
+            {foods.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+      }
+    </>
+
+    or
+        foods.length !== 0 && foods.map((item) => <li key={item}>{item}</li>)
+-----------------------------------------------------------------------------------------------------------------------------
+#Props:
+     -props are short for properties
+     -mechanism to pass data
+     -read-only by default
+     
+     usage:
+          -make component reusable
+          -pass data from parent to child component
+          -defined as attribute in jsx
+     
+     keypoints:
+          -data-flows one-way (downwards), parent to child.
+          -props are immutable
+          -used to communicate between components
+
+     -don't make unnecessary smaller component, if you are using the same content again & again then make it a component
+-----------------------------------------------------------------------------------------------------------------------------
+#Css modules:
+     -declare file with same name as component name as component = Item.jsx then css file will be Item.module.css
+     -import it where you want to use as
+          import styles from 'path'
+          import styles from './Item.module.css'
+          import <any_name> from 'path'
+
+          <li className={`${styles['kg-item']}`}> Item -1 </li>
+-----------------------------------------------------------------------------------------------------------------------------
+#passing Children:
+     function App() {
+          return (
+          <>
+               <h1>hello</h1>
+               <CC />
+               <Testing>                     // custom component taking inner h1 & p tags to render
+                    <h1>This is heading via Children prop</h1>
+                    <p>This is paragraph via Children prop, which gives you description of it.</p>
+               </Testing>
+          </>
+          )
+     }
+     
+          import './Testing.module.css'
+          export default function Testing({ children }) {                  // (props)
+               return (
+                    <>
+                         <div>Hey, you forget to print the childs of it.. here are they </div>
+                         {children}
+
+                         {/* children should be spelled as children only other won't work */}
+                         {/* {props.children} */}
+                    </>
+               )
+          }
+-----------------------------------------------------------------------------------------------------------------------------
+#Event Handling:
+     -react event uses camelCase eg. onClick
+     -uses synthetic event not direct browser events
+     -event handler can be function or arrow function
+     -use onChange event for controlled forms inputs
+     -avoid inline arrow function in jsx for performance
+
+     import 'bootstrap/dist/css/bootstrap.min.css';
+     function App() {
+          const list = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+          const caller = (para) => {
+               alert(`${para} you Double clicked`);
+          }
+
+          const handleIt = (i, e) => {
+          console.log(e);
+          alert(`${i} Clicked`);
+          }
+
+          return (
+               <ul className='list-group' style={{ margin: '20px', width: '20%' }}>
+                    {
+                    list.map((i, num) => {
+                         return (
+                         <div key={num}>
+                         <li className="list-group-item"
+                              onDoubleClick={() => caller(i)}
+                         >                                                                   {/* passing function name with parameters */}
+                              {i}
+                              <button className='btn btn-info' style={{ float: 'right' }}
+                              onClick={() => alert(`${i} added to the cart`)}         // passing as inline onclick function
+                              >
+                              buy
+                              </button>
+                              <button onClick={(event) => handleIt(i, event)}> Click It </button>   {/*passing just function name as parameter, just give the name of function without'()' */}
+                         </li> {/* the event here is a synthetic event, which is gives all the inputs related to that event happened. */}
+                         </div>
+                         )
+                    })
+                    }
+               </ul>
+          )
+     }
+     export default App
+
+     -this is the synthetic event
+          onClick={(event) => handleIt(i, event)}>
+-----------------------------------------------------------------------------------------------------------------------------
+#Passing function via props:
+     -pass dynamic behaviour between components.
+     -enable upward communication from child to parent
+     -enhances the component interactivity
+     -parent defines function childs invokes it.
+
+     child to parent:
+          <ShowList list={list} handleBuyClick={(i) => alert(`${i} clicked`)} />
+          export default function ShowList({ list, handleBuyClick }) {
+               return (
+                    <>
+                    {
+                         list.map((i, num) => {
+                              return (
+                                   <div key={num}>
+                                        <li className="list-group-item"
+                                             onDoubleClick={() => caller(i)}
+                                             style={{ height: '55px', margin: '3px' }} >  
+
+                                             <button className='btn btn-info' style={{ float: 'right' }}
+                                                  onClick={() => handleBuyClick(i)}         // passing as inline onclick function
+                                             >
+                                             buy
+                                             </button>
+                                        </li>
+                                        {/* the event here is a synthetic event, which is gives all the inputs related to that event happened. */}
+                                   </div>
+                              )
+                         })
+                    }
+                    </>
+               )
+          }
+
+     eg.
+          function App() {
+
+               const [list, setList] = useState([]);
+               const [clicked, setClicked] = useState({});
+
+               const handleAdd = (val) => {
+               let newItem = val;
+               setList([...list, newItem]);
+               }
+
+               const broughtOrBuy = (index) => {
+               if (clicked[index]) {                               // if (clicked[index] === true) {
+                    setClicked({ ...clicked, [index]: false });
+               } else {
+                    setClicked({ ...clicked, [index]: true });
+               }
+               }
+
+               return (
+               <>
+                    <Container>
+                    <ul className='list-group' style={{ margin: '20px', width: '50%' }}>
+                         <h1>Numbers</h1>
+                         <CusNum handleClick={handleAdd} />
+                         {
+                         list.length === 0 ? <h2> Please Add few items </h2>
+                         : <ShowList list={list} handleBuyClick={broughtOrBuy} clickedButtons={clicked} />
+                         }
+                    </ul>
+                    </Container>
+               </>
+               )
+          }
+          export default App
+
+          import styels from './CustomItem.module.css';
+          export default function CusNum(props) {
+
+               const shifter = (e) => {
+                    if (e.key === 'Enter') {
+                         props.handleClick(e.target.value);
+                         e.target.value = '';
+                    }
+               }
+
+               return (
+                    <input type='text' placeholder='enter something here..' className={styels.inputBox} onKeyDown={shifter} />               // here no need to mention that we are passing e as event its defaultly passed to function which are here in same file.
+               )
+          }
+                
+          export default function ShowList({ list, handleBuyClick, clickedButtons }) {
+
+               const caller = (para) => {
+                    alert(`${para} you Double clicked`);
+               }
+
+               const handleIt = (i, e) => {
+                    console.log(e);
+                    alert(`${i} Clicked`);
+               }
+
+               return (
+                    <>
+                         {
+                              list.map((i, num) => {
+                                   return (
+                                        <div key={num}>
+                                             <li className="list-group-item"
+                                                  onDoubleClick={() => caller(i)}
+                                                  style={{ height: '55px', margin: '3px', backgroundColor: clickedButtons[num] ? 'lightgrey' : 'initial' }}
+                                             >                                                                   {/* passing function name with parameters */}
+                                                  {i}
+                                                  {/* <button className='btn btn-info' style={{ float: 'right' }}
+                                                       onClick={() => alert(`${i} added to the cart`)}         // passing as inline onclick function
+                                                  >
+                                                       buy
+                                                  </button> */}
+
+                                                  <button className='btn btn-info' style={{ float: 'right' }}
+                                                       onClick={() => handleBuyClick(num)}         // passing as inline onclick function
+                                                  >
+                                                       {
+                                                            clickedButtons[num] ? 'Bought' : 'buy'
+                                                       }
+                                                  </button>
+
+                                                  <button onClick={(e) => handleIt(i, e)} style={{ float: 'right', margin: '5px' }}> Click It </button>   {/*passing just function name as parameter, just give the name of function without'()' */}
+
+                                             </li>
+                                             {/* the event here is a synthetic event, which is gives all the inputs related to that event happened. */}
+                                        </div>
+                                   )
+                              })
+                         }
+                    </>
+               );
+          }
+-----------------------------------------------------------------------------------------------------------------------------
+#State & props:
+     state:
+          -its local & mutable data within component
+          -initialized within the component
+          -can change over time
+          -causes re-render when updated.
+          -Managed using useState in functional component
+
+     Props:
+          -props are passed to component from their parents
+          -they are read-only (immutable)
+          -allows parent to child communication.
+          -changes in props causes re-render
+-----------------------------------------------------------------------------------------------------------------------------
+#React icon library:
+     -you can use a lot of icons from this library
+     -install them using this command
+          npm install react-icons -save
+          npm i react-icons -save
+
+     - use them
+          import {iconName} from 'react-icons/fc';
+-----------------------------------------------------------------------------------------------------------------------------
+#React Dev Tools: extension
+     -Inspection: allows inspection of react component hierarchies
+     -state & props: you can view & edit te current State & props of component
+     -performance: analyze component re-render & performance bottlenecks.
+     -real time feedback: you can see live change as you modify the state or props
+     -filtering: filter component by name or source to locate them quickly
+     -navigate: you can navigate through complete app easily.
+-----------------------------------------------------------------------------------------------------------------------------
+#React:
+     -The App is the main root component of a react application
+     -its starting point of your react component tree.
+     - react holds a virtual DOM
+     - it create an in-memory structure called Virtual DOM.
+     - its different from actual Browser DOM.
+     -Virtual dom is light-weight representation, where each node stands for component & its attributes
+
+     -Reconciliation process:
+          -when component data changes, the react updates the virtual dom's to mirror these changes
+          -react then compares the current and previous version of the virtual dom
+          -it identifies the specific nodes that need updating.
+          -only these nodes will get updated in browser's dom making it efficient.
+     
+     -the actual updation of browser dom is not done by react itself, its is handled by companion library called react-dom.
+     -strictMode its special component in react, to spot potential issue in your app. its just helpful for developer
+     
+React, Angular, and Vue:
+     • React is a library while Angular and Vue.js are frameworks.
+     • React focuses on Ul; Angular and Vue.js offer comprehensive
+     tools for full app development.
+Library vs. Framework:
+     • A library offers specific functionality.
+     • A framework provides a set of tools and guidelines.
+     • In simpler terms: React is a tool; Angular and Vue.js are toolsets.
+React's Specialty:
+     • React's main role is crafting dynamic, interactive Uls.
+     • It doesn't handle routing, HTTP calls, state management, and more.
+React's Flexibility:
+     • React doesn't dictate tool choices for other app aspects
+     • Developers pick what fits their project best.
+About Angular and Vue.js:
+     • Angular, developed by Google, provides a robust framework with
+     a steep learning curve.
+     • Vue.js is known for its simplicity and ease of integration, making it beginner-friendly.
+-----------------------------------------------------------------------------------------------------------------------------
+#form:
+     onSubmit use this method to prevent page refresh
+     event.preventDefault();
+-----------------------------------------------------------------------------------------------------------------------------
+#useRef:
+     1. useRef allows access to DOM elements and
+     retains mutable values without re-renders.
+     2. Used with the ref attribute for direct DOM
+     interactions.
+     3. Can hold previous state or prop values.
+     4. Not limited to DOM references; can hold any
+     value.
+     5. Refs can be passed as props also
+-----------------------------------------------------------------------------------------------------------------------------
+#if your current value is based on last value then, this syntax helps you to always use updated value of todoitem
+     useState with this syntax
+
+     setTodoItem((curVal) => {
+          const newItem = [...lastval, curVal];
+          return newItem;
+     })
+
+     or
+     setTodoItem((curVal) =>  [...lastval, curVal];)
+-----------------------------------------------------------------------------------------------------------------------------
+#Context API:
+     Prop drilling: passing props to so deep to child to child to child to child.
+     - we can use useContext hook.
+     import { createContext } from "react";
+
+     // export const TodoItemContext = createContext([]);                 // starting with empty, no values, won't give autocomplete
+
+     // this context gives you a context autocompletion
+     export const TodoItemContext = createContext({
+          tasks: [],
+          add: () => { },
+          handlDelete: () => { }
+     });
+
+     /*
+     value={{ tasks: tasks,
+              add: add, 
+              handlDelete: handlDelete, 
+           }}
+           
+     key-values are same then no need to mention both of them
+
+     value={{ tasks, 
+              add,
+              handlDelete 
+          }}
+     */
+     
+
+     <TodoItemContext.Provider value={{ tasks, add, handlDelete }}>
+        <center>
+          <AppName />
+          <AddToDo />
+          <EmptyList />
+          <div className="todo-container">
+            {/* its hardcoded  */}
+            {/* <TodoItem task={'buying milk'} date={'29/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Treaking'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} />
+            <TodoItem task={'Going to college'} date={'30/06/2024'} /> */}
+            <ShowList />
+          </div>
+        </center>
+      </TodoItemContext.Provider>
+     
+     const { tasks, handlDelete } = useContext(TodoItemContext);
+-----------------------------------------------------------------------------------------------------------------------------
+# useReducer:
+     it is a hook in react that offers more control over state Operation compared to usestate, for complex state logic
+     -it involves 2 components 
+     1) reducer
+          -pure function (a function that is outside of component) that takes current state and an action & returns new state.
+     2) action
+          -an object describing what happened, its a type.
+     Syntax:
+          const [startingValues, dispatchNewValues]   useReducer(function, startingValues);
+          -the function is pure function which will be outside of component
+     code:
+          const TodoItemReducer = (mainValues, action) => {
+               let newTaskList = mainValues;
+               if (action.type === 'ADD') {
+                    newTaskList = [...mainValues, {
+                         id: action.payload.id,
+                         task: action.payload.task,
+                         dueDate: action.payload.dueDate,
+                    }]
+               } else {
+                    newTaskList = mainValues.filter((i) => i.id !== action.payload.id);
+               }
+
+               return newTaskList;
+          }
+
+          const [tasks, dispatchUpdatesInTasks] = useReducer(TodoItemReducer, t)
+-----------------------------------------------------------------------------------------------------------------------------
+# useEffect:
+     useEffect(func, dependencies_list);
+
+     syntax:
+          useEffect(() => {
+
+          }, [])              // [] -  this indicates that, given function inside this hook will at least run on first render
+          
+          useEffect(() => {
+
+          }, [a, b, c])  
+          // [a, b, c] -  this indicates that, given function inside this hook will at least run on first render & as well as whenever the values of a b & c changes
+          
+          
+          useEffect(() => {
+
+               // Operations
+
+               return () =>{
+                    // cleanup operations
+               }
+
+          }, [a, b, c])  
+-----------------------------------------------------------------------------------------------------------------------------
+# <React.StrictMode>
+     -it is a special React component. coz of this StrictMode app runs twice, any prints/ logs statement runs twice.
+-----------------------------------------------------------------------------------------------------------------------------
+#useCallback hook:
+     its like useEffect only.
+     -useCallback is used to memoize a function so that it is not recreated on every render
+     -this hook used in function return function.
+     syntax
+          const func = useCallback(() => {
+               
+          }, [dependencies])
+
+          eg.
+               const deletePost = (id) => {
+                    delete(id);
+                    // normal arrow function
+               }
+
+               //using useCallback
+               const deletePost = useCallback((id) => {
+                    delete(id);
+               }, [])
+
+     1) Memoization - prevent unnecessary re-render 
+     2) Optimization
+     3) Dependency Array - Recreate the function only when specific dependencies changes
+     4) Event handlers
+     5) with useEffect
+-----------------------------------------------------------------------------------------------------------------------------
+#useMemo hook:
+     its also like useEffect
+     1) Memoization :- useMemo cache the result of expensive calculation to enhance performance
+     2) Re-computation :  only re-computes the memoized value when specific dependencies changes
+     3) Optimization : helps in preventing the unnecessary recalculation, improves the component rendering Efficiency
+     4) Dependency Array: uses an array of dependencies, to determine when to calculate the cached value.
+
+     5) comparison with useCallback : while useCallback memoizes function, useMemo memoizes values or result of function
+     6) Best use: ideal for intense computation or operation, that should not run on every render
+
+     syntax
+          useMemo(()=>{
+
+          },[list])
+     eg.
+          const arr = [1,2,3,45];
+          const sorted = useMemo(() => arr.sort(), [arr])
+-----------------------------------------------------------------------------------------------------------------------------
+# Custom hook:
+     1) Reusable logic:- 
+          custom hook allow you to extract and re-use component logic across multiple component.
+     
+     2) naming convention:
+          -starts with 'use' 
+          eg. useFetch()
+     
+     3) combining hooks:
+          -custom hooks can combine multiple built-in hooks like useState, useEffect & other.
+
+     4) Isolation:
+          helps in isolating complex logic making components cleaner and easier to maintain.
+          
+     5) custom return values:
+          can return any value
+          array objects or any other dataType based on requirement
+-----------------------------------------------------------------------------------------------------------------------------
+# React-router-dom:
+     - install it   npm i react-router-dom
+     - main.jsx file:
+          - import createBrowserRouter & RouterProvider from react-router-dom
+          - use RouterProvider component to specify different routes.
+
+          import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+          const routes = createBrowserRouter([
+               {
+                    path: '/', element: <App />
+               },
+               {
+                    path: '/create-post', element: <CreatePost />
+               }
+          ]);
+
+          ReactDOM.createRoot(document.getElementById('root')).render(
+               <React.StrictMode>
+               <RouterProvider router={routes} />
+               {/* <App /> */}
+               </React.StrictMode>,
+          )
+
+     - This above changes whole page instead changing the inner content, so to avoid it we can use Layout routes
+          // this is layout router, which changes inner content of page without changing its outer layout
+          const routes = createBrowserRouter([
+          {
+               path: '/', element: <App />, children:[
+                    {
+                    path: '/', element: <App />
+                    },
+                    {
+                    path: '/create-post', element: <CreatePost />
+                    }
+               ]
+          },
+          {// you can give different path here }
+          ])
+
+     - syntax:
+          const routes = createBrowserRouter([
+          {path: '/', element: <app />},
+          {path: '/', element: <app />},
+          ]);
+
+
+          <>
+               <RouterProvider router = {routes} />
+          </>
+
+
+          - Layout Routes:
+          const routes = createBrowserRouter([
+          {
+               path: '/', element: <app />, children:[
+                    {path: '/c1', element: <Content-1 />},
+                    {path: '/c2', element: <Content-2 />},
+                    {path: '/c3', element: <Content-3 />},
+                    {},
+                    {},
+                    {}
+               ]
+          },
+          {},
+          {},
+          {},
+          {}
+          ]);
+
+     - useNavigate hook
+          const navigate = useNavigate();
+          <button onClick={()=> navigate('/')}>
+               click
+          </button>
+-----------------------------------------------------------------------------------------------------------------------------
+#Redux:
+     - to create a project
+     1)npm init -y
+     2) npm i redux
+          import:
+               const redux = require('redux');
+     3) setup all 4 basic things
+          - reducer
+          - action
+          - subscribe
+          - store
+     4) to run node filename.js
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+# Hooks:
+     Rule:
+          - Hooks must called within components.
+          - Hooks should not been used within any conditions, or any loops
+     Types:
+          1) usestate
+          2) useEffect
+          3) useRef
+          4) useCallback
+          5) useContext
+          6) useMemo
+          7) useReducer
+          8) CustomHooks
+          9) useNavigate
