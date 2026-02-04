@@ -12,9 +12,9 @@ DOM:
 - react create a web page with small and reusable components, so it saves a lot of time.
 -Js is imperative, means we have to define each every action to achieve our desired goal (something like styling or something else)
 
--react is declarative , means you just need to define th target UI state & react figures out how to achieve it.
+-react is declarative, means you just need to define the target UI state & react figures out how to achieve it.
 ------------------------------------------------------------------------------------------------------------------------
--creating app using vite, vite is next Generation f    rontend tooling (modern frontend developement)
+- creating app using vite, vite is next Generation frontend tooling (modern frontend developement)
 - to create new project use
      npm create vite@latest        // to use latest version of vite
 
@@ -24,16 +24,16 @@ first go to inside that folder & run 'npm i' command.
 ------------------------------------------------------------------------------------------------------------------------
 folder structure:
      -Node_module:  it is a base folder where all dependencies lies, never try to change or edit any file in this folder.
-     public: contains the static files that dont change
+     public: contains the static files that don't change
      src: contains our actual source code
-          -components:   contains reusable parts of UI like buttons/ headers
+          -components: contains reusable parts of UI like buttons/ headers
           -assets: contains images, fonts & other static files
           -styles: contains CSS/ style files.
      
-     package.json: contains the information of project, like name version, dependencies & other react package
+     package.json: contains the information of project, like name, version, dependencies & other react package
 
 File extension:
-     Js- stands for JavaScript
+     js - stands for JavaScript
      jsx - stands for JavaScript XML, combine HTML & JavaScript.
 --------------------------------------------------------------------------------------------------------------------------
 class component
@@ -742,4 +742,5 @@ About Angular and Vue.js:
           6) useMemo
           7) useReducer
           8) CustomHooks
+
           9) useNavigate
